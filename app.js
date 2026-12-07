@@ -82,7 +82,52 @@ const state = {
 let idCounter = 1;
 const usedWords = new Set();
 
-function imagePath(name) { return `images/${encodeURIComponent(name).replace(/%20/g, " ")}`; }
+const optimizedImageCache = new Set();
+const imagePreloadQueue = [];
+let imagePreloadRunning = false;
+
+function imageVariants(name) {
+  const base = name.replace(/\.png$/i, "").replace(/\.jpg$/i, "");
+  return {
+    small: `images/optimized/480/${encodeURIComponent(base)}.webp`,
+    large: `images/optimized/960/${encodeURIComponent(base)}.webp`,
+    fallback: `images/${encodeURIComponent(name).replace(/%20/g, " ")}`
+  };
+}
+function imagePath(name) { return imageVariants(name).large; }
+function imagePathSmall(name) { return imageVariants(name).small; }
+function preloadImage(name) {
+  if (!name || optimizedImageCache.has(name)) return;
+  optimizedImageCache.add(name);
+  imagePreloadQueue.push(name);
+  runImagePreloadQueue();
+}
+function runImagePreloadQueue() {
+  if (imagePreloadRunning || !imagePreloadQueue.length) return;
+  imagePreloadRunning = true;
+  const name = imagePreloadQueue.shift();
+  const variants = imageVariants(name);
+  const image = new Image();
+  image.decoding = "async";
+  image.fetchPriority = "low";
+  image.onload = () => {
+    imagePreloadRunning = false;
+    runImagePreloadQueue();
+  };
+  image.onerror = () => {
+    const fallback = new Image();
+    fallback.src = variants.fallback;
+    fallback.onload = () => {
+      imagePreloadRunning = false;
+      runImagePreloadQueue();
+    };
+    fallback.onerror = () => {
+      imagePreloadRunning = false;
+      runImagePreloadQueue();
+    };
+  };
+  image.src = window.matchMedia("(max-width: 700px)").matches ? variants.small : variants.large;
+}
 function musicPath(name) { return `music/${encodeURIComponent(name).replace(/%20/g, " ")}`; }
 function randomItem(list) { return list[Math.floor(Math.random() * list.length)]; }
 function shuffle(list) {
@@ -104,6 +149,7 @@ function randomImage(poolName) {
     choice = state.imageBags[poolName].pop();
   }
   state.lastImage[poolName] = choice;
+  preloadImage(choice);
   return choice;
 }
 function escapeHtml(value) {
@@ -250,9 +296,12 @@ function setBackground(name) {
   if (!name) {
     app.style.backgroundImage = "";
   } else if (IMAGE_POOLS[name]) {
-    app.style.backgroundImage = `url("${imagePath(randomImage(name))}")`;
+    const selected = randomImage(name);
+    preloadImage(selected);
+    app.style.backgroundImage = `url("${window.matchMedia("(max-width: 700px)").matches ? imagePathSmall(selected) : imagePath(selected)}")`;
   } else {
-    app.style.backgroundImage = `url("${imagePath(name)}")`;
+    preloadImage(name);
+    app.style.backgroundImage = `url("${window.matchMedia("(max-width: 700px)").matches ? imagePathSmall(name) : imagePath(name)}")`;
   }
 }
 function audioControls() {
@@ -1444,5 +1493,39 @@ function renderCurrentView() {
   }
 }
 
+function enhanceRenderedImages() {
+  document.querySelectorAll("img.avatar, img.turn-avatar").forEach(image => {
+    if (!image.dataset.enhanced) {
+      image.dataset.enhanced = "true";
+      image.decoding = "async";
+      image.loading = image.closest(".hero") ? "eager" : "lazy";
+      image.width = image.classList.contains("turn-avatar") ? 112 : 44;
+      image.height = image.width;
+      const src = image.getAttribute("src") || "";
+      const match = src.match(/images\/(?:[^/]+\/)?(.+?)(?:\.png)?$/);
+      if (match) {
+        const name = decodeURIComponent(match[1]).replace(/\.webp$/, "");
+        const pngName = `${name}.png`;
+        if (ASSETS.images.includes(pngName)) {
+          const variants = imageVariants(pngName);
+          image.srcset = `${variants.small} 480w, ${variants.large} 960w`;
+          image.sizes = image.classList.contains("turn-avatar") ? "112px" : "44px";
+          image.dataset.fallback = variants.fallback;
+        }
+      }
+      image.addEventListener("error", () => {
+        if (image.dataset.fallbackApplied) return;
+        image.dataset.fallbackApplied = "true";
+        if (image.dataset.fallback) image.src = image.dataset.fallback;
+      }, { once:true });
+    }
+  });
+}
+
+new MutationObserver(() => enhanceRenderedImages()).observe(app, {
+  childList: true,
+  subtree: true
+});
 window.addEventListener("beforeunload", resetTimer);
+enhanceRenderedImages();
 renderHome();
