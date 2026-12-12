@@ -455,6 +455,48 @@ h2 {
 }
 .toast.show { transform: translate(-50%, 0); }
 
+.celebration-panel {
+  overflow: hidden;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: rgba(10,10,18,.94);
+  box-shadow: var(--shadow);
+}
+.celebration-loading {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  border-radius: 16px;
+  background: rgba(255,255,255,.055);
+}
+.celebration-video {
+  display: block;
+  width: 100%;
+  max-height: 52dvh;
+  border-radius: 16px;
+  object-fit: contain;
+  background: #08080e;
+}
+.celebration-controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.celebration-controls .icon-btn {
+  width: 100%;
+  min-width: 0;
+  font-size: 13px;
+}
+.celebration-volume {
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--violet);
+}
+
 @media (min-width: 700px) {
   .screen { padding: 24px; }
   .game-grid { grid-template-columns: repeat(2, 1fr); }

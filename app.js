@@ -6,6 +6,10 @@ const toastEl = document.getElementById("toast");
 const ASSETS = {
   images: [
     "007.png","aizen ikka.png","arjuna ikka.png","asta ikka.png","batman.png",
+    "big smoke ikka.png","creed.png","danger vazzha.png","flashes.png","goku and freeza.png",
+    "gta vazha.png","home vazha.png","ikka billy.png","ikka gojo.png","ikka goku.png",
+    "ikka wick.png","jotaro and dio.png","naruto and sasuke.png","saitama and garou.png",
+    "sukuna.png","thor and loki.png","trio 1.png","trio 2.png","trio 3.png","trio 4.png","trio 5.png","vegeta.png",
     "captain america.png","doctor strange.png","doom ikka.png","elden ring.png",
     "fang yuan.png","freedom fighter ikka.png","gehrman sparrow.png","goblin ikka.png",
     "ikka ghost.png","ikka loki.png","ikka wolv.png","iron man.png","italian ikka.png",
@@ -38,19 +42,17 @@ const ASSETS = {
 const IMAGE_POOLS = {
   backgrounds: [...ASSETS.images],
   avatars: [...ASSETS.images],
-  bright: ["aizen ikka.png","asta ikka.png","batman.png","captain america.png","doom ikka.png","iron man.png","joker.png","luffy.png","sanji.png","shanks.png","spider ikka.png","superman.png","thor ikka.png"],
-  dramatic: ["goblin ikka.png","ikka ghost.png","ikka loki.png","ikka wolv.png","lord ikka.png","lotm.png","red dead gang.png","smoking banana.png","treeman.png","with gandhi.png","007.png","jadayu.png"],
-  anime: ["aizen ikka.png","arjuna ikka.png","asta ikka.png","fang yuan.png","jirayya.png","luffy.png","naruto ikka.png","sanji.png","sasuke.png","shanks.png","tanjiro.png","whitebeard.png"],
+  bright: ["aizen ikka.png","asta ikka.png","batman.png","captain america.png","doom ikka.png","iron man.png","joker.png","luffy.png","sanji.png","shanks.png","spider ikka.png","superman.png","thor ikka.png","creed.png","flashes.png","trio 1.png","trio 5.png"],
+  dramatic: ["goblin ikka.png","ikka ghost.png","ikka loki.png","ikka wolv.png","lord ikka.png","lotm.png","red dead gang.png","smoking banana.png","treeman.png","with gandhi.png","007.png","jadayu.png","ikka wick.png","ikka billy.png","sukuna.png","thor and loki.png","creed.png","big smoke ikka.png"],
+  anime: ["aizen ikka.png","arjuna ikka.png","asta ikka.png","fang yuan.png","jirayya.png","luffy.png","naruto ikka.png","sanji.png","sasuke.png","shanks.png","tanjiro.png","whitebeard.png","goku and freeza.png","ikka goku.png","ikka gojo.png","jotaro and dio.png","naruto and sasuke.png","saitama and garou.png","sukuna.png","thor and loki.png","vegeta.png"],
   heroes: ["007.png","batman.png","captain america.png","doctor strange.png","iron man.png","joker.png","spider ikka.png","superman.png","thor ikka.png"],
   selection: ["goblin ikka.png","joker.png","red dead gang.png","smoking banana.png","lord ikka.png","treeman.png","lotm.png","spider ikka.png"],
-  blind: ["goblin ikka.png","ikka ghost.png","ikka loki.png","joker.png","lotm.png","lord ikka.png","red dead gang.png"],
-  who: ["joker.png","doctor strange.png","batman.png","007.png","lord ikka.png","aizen ikka.png","fang yuan.png","gehrman sparrow.png"],
-  charades: ["red dead gang.png","freedom fighter ikka.png","italian ikka.png","muslim ikka.png","napolean alwi.png","with gandhi.png","treeman.png","jadayu.png"],
-  hotcold: ["smoking banana.png","elden ring.png","jirayya.png","gehrman sparrow.png","treeman.png","with gandhi.png","jadayu.png","lord ikka.png"],
-  winner: ["lord ikka.png","with gandhi.png","goblin ikka.png","red dead gang.png","hakari jackpot.png","hakari jackpot.png","aizen ikka.png","asta ikka.png","luffy.png","shanks.png"]
+  blind: ["goblin ikka.png","ikka ghost.png","ikka loki.png","joker.png","lotm.png","lord ikka.png","red dead gang.png","ikka wick.png","ikka billy.png","sukuna.png","big smoke ikka.png","danger vazzha.png"],
+  who: ["joker.png","doctor strange.png","batman.png","007.png","lord ikka.png","aizen ikka.png","fang yuan.png","gehrman sparrow.png","ikka gojo.png","ikka goku.png","jotaro and dio.png","vegeta.png"],
+  charades: ["red dead gang.png","freedom fighter ikka.png","italian ikka.png","muslim ikka.png","napolean alwi.png","with gandhi.png","treeman.png","jadayu.png","gta vazha.png","home vazha.png","trio 1.png","trio 2.png","trio 3.png","trio 4.png","trio 5.png"],
+  hotcold: ["smoking banana.png","elden ring.png","jirayya.png","gehrman sparrow.png","treeman.png","with gandhi.png","jadayu.png","lord ikka.png","flashes.png","creed.png","saitama and garou.png","thor and loki.png"],
+  winner: ["lord ikka.png","with gandhi.png","goblin ikka.png","red dead gang.png","aizen ikka.png","asta ikka.png","luffy.png","shanks.png","smoking banana.png","treeman.png","big smoke ikka.png","creed.png","goku and freeza.png","ikka wick.png","naruto and sasuke.png","thor and loki.png","trio 1.png","trio 2.png","trio 3.png","trio 4.png","trio 5.png"]
 };
-
-IMAGE_POOLS["winner"] = ["lord ikka.png","with gandhi.png","goblin ikka.png","red dead gang.png","aizen ikka.png","asta ikka.png","luffy.png","shanks.png","smoking banana.png","treeman.png"];
 
 const CATEGORY_MANIFEST = [
   { name: "Animals", file: "json/animal.json" },
@@ -67,6 +69,14 @@ const CATEGORY_MANIFEST = [
   { name: "Video Games", file: "json/videogames.json" }
 ];
 
+const VIDEO_MANIFEST = [
+  { name: "Melodi Memes", file: "videos/Download_Melodi_Memes_From_Narendra_Modi_And_Giorgia_Meloni.mp4", type:"funny", hasAudio:true, duration:4.47, width:480, height:608 },
+  { name: "Family Guy Oh No", file: "videos/Family_Guy_Oh_No_Memes_Download.mp4", type:"funny", hasAudio:true, duration:2.73, width:1920, height:1080 },
+  { name: "Rona Band Kijiye", file: "videos/Narendra_Modi_Aap_Log_Rona_Band_Kijiye_Meme_Video_Download.mp4", type:"funny", hasAudio:true, duration:5.90, width:1280, height:720 },
+  { name: "Thank You Friends", file: "videos/Narendra_Modi_Thank_You_Friends_Meme_Download.mp4", type:"general", hasAudio:true, duration:23.40, width:1280, height:720 },
+  { name: "Superhero Suit", file: "videos/Person_donning_superhero_suit_7cc5dd34.mp4", type:"dramatic", hasAudio:true, duration:10.03, width:1280, height:720 }
+];
+
 const state = {
   view: "home",
   players: [],
@@ -76,7 +86,10 @@ const state = {
   timer: null,
   scoreChanges: {},
   imageBags: {},
-  lastImage: {}
+  lastImage: {},
+  videoBag: [],
+  lastVideo: "",
+  celebrationVideo: null
 };
 
 let idCounter = 1;
@@ -217,6 +230,14 @@ class AudioManager {
       this.track.removeAttribute("src");
       this.track.load();
       this.track = null;
+    }
+  }
+  stopEffect() {
+    if (this.effect) {
+      this.effect.pause();
+      this.effect.removeAttribute("src");
+      this.effect.load();
+      this.effect = null;
     }
   }
   playTrack(poolName = "menu", duration = 10) {
@@ -1158,6 +1179,7 @@ function renderFinalResults(gameId) {
               <div class="score-row"><span class="avatar"></span><span class="score-name">${escapeHtml(team.name)}</span><span class="score-value">${team.score}</span></div>`).join("")}
           </div>
         </div>
+        ${celebrationMarkup(winners.length > 1 ? "general" : "dramatic")}
         ${finalActions()}
       </main>`;
   } else {
@@ -1172,10 +1194,11 @@ function renderFinalResults(gameId) {
           <div><div class="eyebrow">Arcade champion</div><h2>${escapeHtml(title)}</h2></div>
         </div>
         <div class="panel"><div class="panel-title"><h3>Leaderboard</h3></div><div class="scoreboard">${scoreRows()}</div></div>
+        ${celebrationMarkup(winners.length > 1 ? "general" : "dramatic")}
         ${finalActions()}
       </main>`;
   }
-  audio.playTrack("victory", 12);
+  setupCelebration();
 }
 
 function finalActions() {
@@ -1183,6 +1206,106 @@ function finalActions() {
     <button class="btn" data-action="play-again">Play Again</button>
     <button class="btn secondary" data-action="home">Return to Home</button>
   </div>`;
+}
+
+function randomCelebrationVideo(typeHint) {
+  if (!VIDEO_MANIFEST.length) return null;
+  let pool = VIDEO_MANIFEST;
+  if (typeHint) {
+    const category = VIDEO_MANIFEST.filter(video => video.type === typeHint);
+    if (category.length) pool = category;
+  }
+  const poolFiles = new Set(pool.map(video => video.file));
+  state.videoBag = state.videoBag.filter(video => poolFiles.has(video.file));
+  if (!state.videoBag.length) state.videoBag = shuffle(pool);
+  let video = state.videoBag.pop();
+  if (pool.length > 1 && video.file === state.lastVideo) {
+    state.videoBag.push(video);
+    video = state.videoBag.pop();
+  }
+  state.lastVideo = video.file;
+  state.celebrationVideo = video;
+  return video;
+}
+
+function celebrationMarkup(typeHint) {
+  if (!VIDEO_MANIFEST.length) return "";
+  const video = randomCelebrationVideo(typeHint);
+  if (!video) return "";
+  return `
+    <section class="celebration-panel" id="celebration-panel" aria-label="Game celebration">
+      <div class="celebration-loading" id="celebration-loading">Loading celebration...</div>
+      <video id="celebration-video" class="celebration-video" preload="none" playsinline
+        poster="" data-file="${escapeHtml(video.file)}" aria-label="${escapeHtml(video.name)}" hidden></video>
+      <div class="celebration-controls" id="celebration-controls" hidden>
+        <button class="icon-btn" data-action="celebration-play">Play</button>
+        <button class="icon-btn" data-action="celebration-replay">Replay</button>
+        <button class="icon-btn" data-action="celebration-mute">${audio.muted ? "Unmute" : "Mute"}</button>
+        <button class="icon-btn" data-action="celebration-close">Skip</button>
+      </div>
+      <input id="celebration-volume" class="celebration-volume" type="range" min="0" max="1"
+        step="0.05" value="${audio.volume}" aria-label="Celebration volume" data-action="celebration-volume" hidden>
+    </section>`;
+}
+
+function setupCelebration() {
+  if (!state.celebrationVideo) return;
+  const video = document.getElementById("celebration-video");
+  const loading = document.getElementById("celebration-loading");
+  const controls = document.getElementById("celebration-controls");
+  const volume = document.getElementById("celebration-volume");
+  if (!video) return;
+
+  audio.stop();
+  audio.stopEffect();
+  video.muted = audio.muted;
+  video.volume = audio.volume;
+  video.src = state.celebrationVideo.file;
+  video.load();
+
+  video.addEventListener("canplay", () => {
+    if (loading) loading.hidden = true;
+    video.hidden = false;
+    if (controls) controls.hidden = false;
+    if (volume) volume.hidden = false;
+  }, { once:true });
+  video.addEventListener("error", () => {
+    if (loading) loading.textContent = "Celebration video unavailable";
+    video.hidden = true;
+    if (controls) controls.hidden = true;
+    if (volume) volume.hidden = true;
+  }, { once:true });
+  video.addEventListener("ended", () => {
+    if (state.celebrationVideo?.hasAudio === false) {
+      audio.playTrack("victory", 8);
+    } else if (audio.musicEnabled && !audio.muted) {
+      audio.playTrack("menu", 8);
+    }
+  }, { once:true });
+
+  const playRequest = video.play();
+  if (playRequest && typeof playRequest.catch === "function") {
+    playRequest.catch(() => {
+      video.muted = true;
+    });
+  }
+
+  if (!state.celebrationVideo.hasAudio) {
+    audio.playTrack("victory", state.celebrationVideo.duration || 8);
+  }
+}
+
+function cleanupCelebration(restoreAudio = true) {
+  const video = document.getElementById("celebration-video");
+  if (video) {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+  }
+  state.celebrationVideo = null;
+  if (restoreAudio && audio.musicEnabled && !audio.muted) {
+    audio.playTrack("menu", 8);
+  }
 }
 
 document.addEventListener("click", async event => {
@@ -1203,6 +1326,24 @@ document.addEventListener("click", async event => {
   } else if (action === "toggle-sfx") {
     audio.setSfxEnabled(!audio.sfxEnabled);
     target.textContent = audio.sfxEnabled ? "♫" : "×";
+  } else if (action === "celebration-play") {
+    const video = document.getElementById("celebration-video");
+    if (video) video.play().catch(() => {});
+  } else if (action === "celebration-replay") {
+    const video = document.getElementById("celebration-video");
+    if (video) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  } else if (action === "celebration-mute") {
+    const video = document.getElementById("celebration-video");
+    audio.setMuted(!audio.muted);
+    if (video) video.muted = audio.muted;
+    target.textContent = audio.muted ? "Unmute" : "Mute";
+  } else if (action === "celebration-volume") {
+    const video = document.getElementById("celebration-video");
+  } else if (action === "celebration-close") {
+    cleanupCelebration(true);
   } else if (action === "add-player") {
     addPlayer(`Player ${state.players.length + 1}`, state.players.length % ASSETS.images.length);
     document.getElementById("player-list").innerHTML = playerRows();
@@ -1240,6 +1381,7 @@ document.addEventListener("click", async event => {
       state.activeGame = null;
       resetTimer();
       audio.stop();
+      cleanupCelebration(false);
       renderGameSelection();
     } else if (state.view === "rules" || state.view === "config") {
       renderGameSelection();
@@ -1460,11 +1602,13 @@ document.addEventListener("click", async event => {
     const id = state.activeGame?.id;
     state.activeGame = null;
     audio.stop();
+    cleanupCelebration(false);
     if (id) renderRules(id);
   } else if (action === "home") {
     state.activeGame = null;
     resetTimer();
     audio.stop();
+    cleanupCelebration(false);
     renderHome();
   }
 });
@@ -1476,6 +1620,12 @@ document.addEventListener("input", event => {
   }
   if (event.target.dataset.action === "volume") {
     audio.setVolume(Number(event.target.value));
+  }
+  if (event.target.dataset.action === "celebration-volume") {
+    const value = Number(event.target.value);
+    audio.setVolume(value);
+    const video = document.getElementById("celebration-video");
+    if (video) video.volume = value;
   }
 });
 
